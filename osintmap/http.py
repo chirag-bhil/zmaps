@@ -30,7 +30,7 @@ from urllib.parse import urljoin, urlsplit
 
 import httpx
 
-USER_AGENT = "zmap/0.5.2 (+https://github.com/chirag-bhil/zmaps)"
+USER_AGENT = "zmap/0.6.0 (+https://github.com/chirag-bhil/zmaps)"
 DEFAULT_TIMEOUT = 15.0
 MAX_BODY = 8 * 1024 * 1024
 

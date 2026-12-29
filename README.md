@@ -11,7 +11,7 @@
   Earthquakes, disaster alerts, natural events, severe weather, aircraft, satellites, news-derived incidents, traffic cameras and shipping chokepoints on a dithered 3D globe inside Hermes Desktop.
   Country dossiers, a passive recon toolkit, briefings Hermes writes from the same public sources, live map cards in chat, and watches that tell you when something new happens in an area.
 
-  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.5.2</sub>
+  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.6.0</sub>
 
   <br /><br />
 
@@ -137,6 +137,8 @@ Hermes OSINT Map needs Hermes Agent 0.22.2 or later.
 
 The markets panel shows crypto out of the box. Add a free [Twelve Data](https://twelvedata.com) key as `TWELVEDATA_API_KEY` in the plugin's settings to add defense stocks, energy, metals and the S&P 500. The plugin reads it only through Hermes's secret scope, so each profile keeps its own key.
 
+Add a [Shodan](https://www.shodan.io) API key as `SHODAN_API_KEY` in the plugin's settings to add Shodan host lookups and searches to the recon toolkit. Without a key the host lookup uses Shodan's free InternetDB (open ports, hostnames and CVEs only). The plugin reads it only through Hermes's secret scope, so each profile keeps its own key.
+
 ### Add your own feeds (optional)
 
 The **Your own feeds** layer draws sources that are yours, not this plugin's, and stays off until you name one in the plugin's `feeds` setting (Settings → Plugins → OSINT Map):
@@ -180,10 +182,10 @@ Hermes gateway  →  public data sources (fixed hosts, cached)  →  the globe, 
                 →  recon: the one host or name you look up    →  the result card
 ```
 
-- **What leaves your machine.** Requests to the public sources below, identified as `zmap`. Recon lookups send the domain, IP, CVE, GitHub name or MAC prefix you enter to the matching public service. TLS and header lookups connect to the host you name.
-- **Who it talks to.** USGS, NASA EONET, GDACS, the National Weather Service, GDELT, adsb.lol, CelesTrak, NOAA SWPC, Transport for London (api.tfl.gov.uk and its JamCams image bucket), data.gov.sg (Singapore traffic images), Caltrans (cwwp2.dot.ca.gov), the Hong Kong Transport Department (static.data.gov.hk and tdcctv.data.one.gov.hk), the World Bank, the BBC/Al Jazeera/DW/Guardian/France 24 RSS feeds, CoinGecko, and Twelve Data if you add a key. The feeds layer contacts only the hosts you list; digest files are read from disk and never leave the machine. Recon uses Google Public DNS, rdap.org, crt.sh, CIRCL CVE, CISA KEV, ipwho.is, GitHub and MacVendors. Only the first three octets of a MAC address are sent.
+- **What leaves your machine.** Requests to the public sources below, identified as `zmap`. Recon lookups send the domain, IP, CVE, GitHub name, MAC prefix or Shodan query you enter to the matching public service. TLS and header lookups connect to the host you name.
+- **Who it talks to.** USGS, NASA EONET, GDACS, the National Weather Service, GDELT, adsb.lol, CelesTrak, NOAA SWPC, Transport for London (api.tfl.gov.uk and its JamCams image bucket), data.gov.sg (Singapore traffic images), Caltrans (cwwp2.dot.ca.gov), the Hong Kong Transport Department (static.data.gov.hk and tdcctv.data.one.gov.hk), the World Bank, the BBC/Al Jazeera/DW/Guardian/France 24 RSS feeds, CoinGecko, and Twelve Data if you add a key. The feeds layer contacts only the hosts you list; digest files are read from disk and never leave the machine. Recon uses Google Public DNS, rdap.org, crt.sh, CIRCL CVE, CISA KEV, ipwho.is, GitHub, MacVendors and Shodan (api.shodan.io and internetdb.shodan.io). Only the first three octets of a MAC address are sent.
 - **Cyber attacks (off until you turn it on).** The layer reads `threatmap-api.checkpoint.com`, the feed behind Check Point's public map at threatmap.checkpoint.com. It is not a documented or offered API. The gateway opens one stream while a page shows the layer and closes it about 45 seconds after the page stops asking. Nothing about you is sent beyond the request itself.
-- **Your key.** The optional Twelve Data key is sent to Twelve Data in a request header, never in a URL, and never logged or echoed in errors.
+- **Your key.** The optional Twelve Data key is sent to Twelve Data in a request header, never in a URL, and never logged or echoed in errors. The optional Shodan key is sent to Shodan in the query string (Shodan accepts it nowhere else) and is scrubbed from every error message and log line.
 - **Watches.** Each watch is a Hermes scheduled job you create and can remove. Every check is one short model call with your default model, plus the same public-source requests the page makes. A watch's state (its area, rules, the last 2,000 event ids it has seen and its last 20 alerts) lives in the plugin's own Hermes state file under `plugin-data`. Alerts go only to the destination you picked.
 - **Hermes's scenes.** `osint_show` keeps only the latest scene (a caption, coordinates, pin labels) in the same plugin state file, for the page to read.
 - **Nothing else.** No shell commands, no processes of its own, no telemetry. The page remembers your layer choices in Hermes Desktop's plugin storage.

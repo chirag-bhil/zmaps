@@ -1,4 +1,4 @@
-"""Recon lookups: DNS, RDAP, TLS, HTTP headers, certificate-log subdomains, CVEs, IPs, GitHub, MACs.
+"""Recon lookups: DNS, RDAP, TLS, HTTP headers, certificate-log subdomains, CVEs, IPs, GitHub, MACs, Shodan.
 
 Targets are validated before anything leaves the gateway, and each kind talks to one fixed
 upstream, except ``tls`` and ``headers``: those connect to the host the user named, so they go
@@ -23,10 +23,11 @@ from typing import Any, Callable
 from urllib.parse import urljoin, urlsplit
 
 from . import http as net
+from . import shodan
 from .http import TTLCache, UpstreamError, parse_domain, parse_ip
 from .parsers import iso_ms, number, text
 
-KINDS = ("dns", "rdap", "tls", "headers", "subdomains", "cve", "ip", "github", "mac")
+KINDS = ("dns", "rdap", "tls", "headers", "subdomains", "cve", "ip", "github", "mac", "shodan", "shodan_search")
 SOCKET_TIMEOUT = 8.0
 TLS_PORTS = (443, 8443)
 HEADER_PORTS = (443, 8443, 80, 8080)
@@ -36,6 +37,7 @@ MAX_SUBDOMAINS = 300
 
 _caches = {
     "cve": TTLCache(3600, size=128), "github": TTLCache(3600, size=64), "mac": TTLCache(24 * 3600, size=256),
+    "shodan": TTLCache(24 * 3600, size=128), "shodan_search": TTLCache(3600, size=128),
 }
 _default_cache = TTLCache(600, size=256)
 
@@ -710,7 +712,8 @@ def mac(target: str) -> dict:
 
 _RUNNERS: dict[str, Callable[[str], dict]] = {
     "dns": dns, "rdap": rdap, "tls": tls, "headers": headers, "subdomains": subdomains,
-    "cve": cve, "ip": ip, "github": github, "mac": mac,
+    "cve": cve, "ip": ip, "github": github, "mac": mac, "shodan": shodan.host,
+    "shodan_search": shodan.shodan_search,
 }
 
 

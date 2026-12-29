@@ -1,0 +1,46 @@
+{
+  "ip_str": "8.8.8.8",
+  "org": "Google LLC",
+  "isp": "Google LLC",
+  "asn": "AS15169",
+  "country_name": "United States",
+  "city": "Mountain View",
+  "latitude": 37.4056,
+  "longitude": -122.0775,
+  "os": "Linux",
+  "hostnames": ["dns.google"],
+  "domains": ["google.com"],
+  "tags": ["cloud", "dns"],
+  "ports": [53, 443, 22],
+  "last_update": "2026-12-01T10:20:30.123456",
+  "data": [
+    {
+      "port": 443,
+      "transport": "tcp",
+      "product": "nginx",
+      "version": "1.24.0",
+      "cpe": ["cpe:/a:nginx:nginx:1.24.0", "cpe:/a:nginx:nginx"],
+      "data": "HTTP/1.1 200 OK\r\nServer: nginx/1.24.0\r\n\r\n<html><body>ok</body></html>",
+      "_shodan": {"module": "http"}
+    },
+    {
+      "port": 53,
+      "transport": "udp",
+      "product": "dns-udp",
+      "data": "dns-udp response banner",
+      "_shodan": {"module": "dns-udp"}
+    },
+    {
+      "port": 22,
+      "transport": "tcp",
+      "product": "OpenSSH",
+      "version": "9.6",
+      "cpe": "cpe:/a:openbsd:openssh:9.6",
+      "data": "SSH-2.0-OpenSSH_9.6",
+      "_shodan": {"module": "ssh"}
+    }
+  ],
+  "vulns": {
+    "CVE-2023-44487": {"summary": "HTTP/2 Rapid Reset", "cvss": 7.5}
+  }
+}
