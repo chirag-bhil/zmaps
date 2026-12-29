@@ -141,6 +141,8 @@ SP.POP.TOTL, NY.GDP.MKTP.CD, NY.GDP.PCAP.CD latest non-null via `?mrnev=1`):
 | `ip` | IPv4/IPv6 | ipwho.is + RDAP ip: geo, ASN, org, network |
 | `github` | user or org | api.github.com/users/{x} (+ public repos top 10 by stars) |
 | `mac` | MAC/OUI | api.macvendors.com/{mac} (rate-limit aware) |
+| `shodan` | IP or domain | api.shodan.io/shodan/host/{ip} with key, else internetdb.shodan.io/{ip} (free; open ports, hostnames, CVEs) |
+| `shodan_search` | Shodan query string | api.shodan.io/shodan/host/search with facets=country,org,product,port,vuln, page=1 (needs key) |
 
 **SSRF guard (required):** `tls` and `headers` connect to user-supplied hosts from the gateway. Resolve
 first and refuse loopback, private, link-local, multicast, reserved and CGNAT addresses (IPv4 and IPv6),
@@ -160,7 +162,7 @@ Toolset `osint_map`. Plain-text results the model can quote, with source names.
 ## Politeness
 
 One shared TTL cache per (route, params) in the process; refresh only when asked (the page polls
-while open; tools call on demand). Honest User-Agent `zmap/0.5.2 (+https://github.com/chirag-bhil/zmaps)`.
+while open; tools call on demand). Honest User-Agent `zmap/0.6.0 (+https://github.com/chirag-bhil/zmaps)`.
 Timeouts 10–20 s. Bounded memory everywhere (cap items per layer at 5,000; aircraft at 3,000).
 
 ## Backend notes (as implemented, 2026-10-23)
@@ -205,6 +207,16 @@ Recon `result` shapes (summary rows are the display contract; `result` is for de
 - `github`: `{login, name, type, company, blog, location, bio, public_repos, followers, created, url, repos[10]}`
 - `mac`: `{oui, vendor, local, notes}`. Only the OUI (first three octets) is sent upstream; locally
   administered (randomised) addresses are answered without a request.
+- `shodan`: `{ip, org, isp, asn, country, city, lat, lon, os, hostnames[], domains[], tags[], ports[],
+  services: [{port, transport, product, version, module, cpe[], banner}], vulns[], last_update}`; without
+  a key (InternetDB): `{ip, ports[], hostnames[], cpes[], tags[], vulns[]}`.
+- `shodan_search`: `{total, facets: {country[], org[], product[], port[], vuln[]}, matches[25]:
+  [{ip, port, product, version, org, country, city, lat, lon}]}` (facets capped at top 5 each).
+
+`shodan` and `shodan_search` read `SHODAN_API_KEY` through Hermes's secret scope like
+`TWELVEDATA_API_KEY` (never `os.environ`). Shodan accepts the key only in the query string, so it
+travels there and every error message is scrubbed of the key and any `key=` URL. Caches: `shodan`
+24 h, `shodan_search` 1 h.
 
 Other: `weather` item `url` is the NWS API URL of the alert (NWS has no HTML page per alert). `natural`
 items have `country: null` (EONET gives none). EONET is queried with `limit=1500`, GDACS for the last 7 days.

@@ -586,7 +586,9 @@ export const RECON_KINDS = [
   { id: 'ip', label: 'IP', placeholder: '1.1.1.1', hint: 'Geolocation, ASN and network owner' },
   { id: 'cve', label: 'CVE', placeholder: 'CVE-2024-3400', hint: 'Description, CVSS, weakness, and whether CISA lists it as exploited' },
   { id: 'github', label: 'GitHub', placeholder: 'username or org', hint: 'Public profile and top repositories' },
-  { id: 'mac', label: 'MAC', placeholder: '00:1A:2B:3C:4D:5E', hint: 'Hardware vendor from the address prefix' }
+  { id: 'mac', label: 'MAC', placeholder: '00:1A:2B:3C:4D:5E', hint: 'Hardware vendor from the address prefix' },
+  { id: 'shodan', label: 'Shodan', placeholder: '1.1.1.1 or example.com', hint: 'Open ports, services, software and CVEs Shodan has seen for a host (uses your API key; falls back to the free InternetDB without one)' },
+  { id: 'shodan_search', label: 'Shodan search', placeholder: 'product:mongodb country:IN', hint: 'A Shodan query: match count, top facets and the first hits (1 query credit per 100 results)' }
 ]
 
 export function ReconDrawer({ rest, onClose, onAsk }) {

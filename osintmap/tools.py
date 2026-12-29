@@ -65,9 +65,10 @@ SCHEMAS = {
         "osint_recon",
         "Passive recon lookup on a public target: dns (records), rdap (registration), tls (certificate), headers "
         "(HTTP security headers), subdomains (certificate transparency), cve (CVSS + CISA KEV), ip (geo/ASN), "
-        "github (user/org profile), mac (vendor). Private and local addresses are refused.",
+        "github (user/org profile), mac (vendor), shodan (Shodan host lookup; falls back to the free InternetDB "
+        "without a key), shodan_search (Shodan search query). Private and local addresses are refused.",
         {"kind": {"type": "string", "enum": list(recon.KINDS)},
-         "target": {"type": "string", "description": "Domain, URL, IP, CVE id, GitHub name or MAC, matching kind."}},
+         "target": {"type": "string", "description": "Domain, URL, IP, CVE id, GitHub name, MAC or Shodan query, matching kind."}},
         ["kind", "target"],
     ),
     "osint_news": _schema(

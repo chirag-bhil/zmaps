@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-__version__ = "0.5.2"
+__version__ = "0.6.0"
 
 
 def register(ctx: Any) -> None:

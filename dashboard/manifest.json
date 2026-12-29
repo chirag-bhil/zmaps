@@ -1,7 +1,7 @@
 {
   "name": "zmap",
   "label": "OSINT Map",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Data routes for the Hermes OSINT Map Desktop page.",
   "tab": { "hidden": true },
   "entry": "index.js",

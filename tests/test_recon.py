@@ -28,6 +28,7 @@ def status_of(call):
     ("headers", "ftp://example.com"), ("headers", "https://user:pw@example.com/"), ("headers", "https://example.com:22/"),
     ("headers", "file:///etc/passwd"), ("cve", "CVE-21-1"), ("cve", "log4shell"), ("github", "-bad-"),
     ("github", "a" * 40), ("mac", "zz:zz:zz"), ("mac", "00:11"), ("dns", ""), ("dns", "x" * 400),
+    ("shodan", "localhost"), ("shodan", "10.0.0.1"),
 ])
 def test_bad_targets_are_refused_before_any_request(kind, target):
     code, message = status_of(lambda: recon.run(kind, target))

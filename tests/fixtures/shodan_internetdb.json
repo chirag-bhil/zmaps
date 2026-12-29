@@ -1,0 +1,8 @@
+{
+  "ip": "8.8.8.8",
+  "ports": [53, 443, 22],
+  "hostnames": ["dns.google"],
+  "cpes": ["cpe:/a:nginx:nginx:1.24.0", "cpe:/a:openbsd:openssh:9.6"],
+  "tags": ["cloud", "dns"],
+  "vulns": ["CVE-2023-44487"]
+}
