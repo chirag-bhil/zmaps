@@ -1,4 +1,4 @@
-"""Routes for the OSINT Map Desktop page under /api/plugins/hermes-osint-map/.
+"""Routes for the OSINT Map Desktop page under /api/plugins/zmap/.
 
 Every answer is HTTP 200 JSON, ``{"ok": true, ...}`` or ``{"ok": false, "error": ..., "status": ...}``,
 so the page handles failures in one place. Handlers are plain ``def``: FastAPI runs them in its
@@ -16,7 +16,7 @@ from fastapi import APIRouter
 
 # Load the plugin package under a private name: the agent loader's module name is its own business.
 _ROOT = Path(__file__).resolve().parents[1]
-_NAME = "_hermes_osint_map_http"
+_NAME = "_zmap_http"
 if _NAME not in sys.modules:
     _spec = importlib.util.spec_from_file_location(_NAME, _ROOT / "__init__.py", submodule_search_locations=[str(_ROOT)])
     _module = importlib.util.module_from_spec(_spec)
@@ -46,7 +46,7 @@ def _feed_setting(key, default=None):
     from hermes_cli.config import load_config_readonly
 
     config = load_config_readonly() or {}
-    entry = config.get("plugins", {}).get("entries", {}).get("hermes-osint-map", {})
+    entry = config.get("plugins", {}).get("entries", {}).get("zmap", {})
     for section in ("settings", "config"):
         values = entry.get(section)
         if isinstance(values, dict) and key in values:
@@ -142,7 +142,7 @@ def area(lat: str | None = None, lon: str | None = None, radius: str | None = No
 def _plugin_state():
     """This plugin's Hermes state, the same store osint_watch writes (backend code may import Hermes)."""
     from hermes_cli.plugins_state import PluginState
-    return PluginState("hermes-osint-map")
+    return PluginState("zmap")
 
 
 @router.get("/show")

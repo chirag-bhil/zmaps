@@ -39,7 +39,7 @@ def run(name, args=None):
 
 
 def test_register_declares_every_manifest_tool():
-    spec = importlib.util.spec_from_file_location("hermes_osint_map_pkg", ROOT / "__init__.py",
+    spec = importlib.util.spec_from_file_location("zmap_pkg", ROOT / "__init__.py",
                                                   submodule_search_locations=[str(ROOT)])
     package = importlib.util.module_from_spec(spec)
     import sys

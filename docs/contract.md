@@ -1,7 +1,7 @@
 # Backend ↔ page contract
 
 The Desktop page (`desktop-src/`) talks to the Python backend (`dashboard/plugin_api.py`) through
-`ctx.rest('/…')`, which maps to `GET /api/plugins/hermes-osint-map/…`. The backend runs in the
+`ctx.rest('/…')`, which maps to `GET /api/plugins/zmap/…`. The backend runs in the
 gateway's plugin host and answers buffered JSON (no streaming), so the page polls.
 
 Every response is HTTP 200 JSON: `{"ok": true, ...}` or `{"ok": false, "error": "human sentence",
@@ -70,7 +70,7 @@ Layer-specific query params are validated (floats in range, radius clamp) and ar
 
 The one layer whose sources belong to the operator, not to this plugin. It stays `disabled` until the
 plugin setting `feeds` is set (Settings → Plugins → OSINT Map, or
-`hermes config set plugins.entries.hermes-osint-map.settings.feeds '<json>'`):
+`hermes config set plugins.entries.zmap.settings.feeds '<json>'`):
 
 ```json
 [{"url": "https://example.com/world.xml", "label": "Example world"},
@@ -160,7 +160,7 @@ Toolset `osint_map`. Plain-text results the model can quote, with source names.
 ## Politeness
 
 One shared TTL cache per (route, params) in the process; refresh only when asked (the page polls
-while open; tools call on demand). Honest User-Agent `hermes-osint-map/0.3 (+https://github.com/Adolanium/hermes-osint-map)`.
+while open; tools call on demand). Honest User-Agent `zmap/0.5.2 (+https://github.com/chirag-bhil/zmaps)`.
 Timeouts 10–20 s. Bounded memory everywhere (cap items per layer at 5,000; aircraft at 3,000).
 
 ## Backend notes (as implemented, 2026-10-23)

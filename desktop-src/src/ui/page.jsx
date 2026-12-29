@@ -31,7 +31,7 @@ function placeLabel(item) {
 export const distFor = radiusKm => Math.min(3.2, 1.4 + ((radiusKm ?? 800) / 6371) * 4.5)
 
 export function OsintPage({ controller, rest, ask, openExternal, host, pending, notify }) {
-  const t = usePluginI18n('hermes-osint-map')
+  const t = usePluginI18n('zmap')
   const rootRef = useRef(null)
   const globeRef = useRef(null)
   const settings = useValue(controller.settings)
@@ -372,7 +372,7 @@ export function OsintPage({ controller, rest, ask, openExternal, host, pending, 
           <div className="hom-panel hom-dialog" role="alert">
             <h2>The map needs the plugin's backend</h2>
             <p>
-              Every layer is fetched by this plugin's Python half, which isn't loaded. Add <code className="hom-mono">hermes-osint-map</code> to{' '}
+              Every layer is fetched by this plugin's Python half, which isn't loaded. Add <code className="hom-mono">zmap</code> to{' '}
               <code className="hom-mono">plugins.enabled</code> {t('backendTail')}
             </p>
             <div className="hom-dialog-actions">
@@ -489,7 +489,7 @@ function GlobeView({ controller, globeRef, onPick, onCluster, onContextLost, sel
         }
       })
     } catch (error) {
-      console.error('[hermes-osint-map] could not start the globe', error)
+      console.error('[zmap] could not start the globe', error)
       onLostRef.current?.(error)
       resolver.dispose()
       return undefined

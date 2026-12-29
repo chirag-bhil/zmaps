@@ -24,7 +24,7 @@ export function areaLabel(spec) {
  * country with lat/lon null.
  */
 export function WatchDialog({ draft, host, rest, onClose, onCreated }) {
-  const t = usePluginI18n('hermes-osint-map')
+  const t = usePluginI18n('zmap')
   const point = draft.lat !== null && draft.lat !== undefined
   const [label, setLabel] = useState(draft.label || (draft.country ? countryName(draft.country) : ''))
   const [radiusKm, setRadiusKm] = useState(() => (point ? RADII.reduce((a, b) => (Math.abs(b - (draft.radiusKm ?? 500)) < Math.abs(a - (draft.radiusKm ?? 500)) ? b : a)) : null))
@@ -185,7 +185,7 @@ export function WatchDialog({ draft, host, rest, onClose, onCreated }) {
 
 /** Rail card: every watch, its last check and latest alert. Polls while the page is open. */
 export function WatchesCard({ host, rest, version, onShow, notify }) {
-  const t = usePluginI18n('hermes-osint-map')
+  const t = usePluginI18n('zmap')
   const [state, setState] = useState({ loading: true, watches: [], error: null })
   const [confirm, setConfirm] = useState(null)
   const now = useNow(30_000)

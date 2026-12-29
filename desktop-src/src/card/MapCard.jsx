@@ -146,7 +146,7 @@ function Card({ area, rest, focus, watchRequest }) {
           focus: picked
         })
       } catch (error) {
-        console.warn('[hermes-osint-map] card globe failed', error)
+        console.warn('[zmap] card globe failed', error)
       }
     })
     return () => {
