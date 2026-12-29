@@ -24,12 +24,12 @@ def api():
 @pytest.fixture
 def client(api):
     app = FastAPI()
-    app.include_router(api.router, prefix="/api/plugins/hermes-osint-map")
+    app.include_router(api.router, prefix="/api/plugins/zmap")
     return TestClient(app)
 
 
 def get(client, path):
-    response = client.get("/api/plugins/hermes-osint-map" + path)
+    response = client.get("/api/plugins/zmap" + path)
     assert response.status_code == 200
     return response.json()
 
@@ -84,7 +84,7 @@ def test_desktop_feeds_read_the_active_profile(api, client, monkeypatch, tmp_pat
     if section == "settings":
         entry["config"] = {"feeds": []}
     config = ModuleType("hermes_cli.config")
-    config.load_config_readonly = lambda: {"plugins": {"entries": {"hermes-osint-map": entry}}}
+    config.load_config_readonly = lambda: {"plugins": {"entries": {"zmap": entry}}}
     monkeypatch.setitem(sys.modules, "hermes_cli.config", config)
     monkeypatch.delenv("OSINT_MAP_FEEDS", raising=False)
     monkeypatch.setattr(api.layers, "_cache", api.net.SnapshotCache())

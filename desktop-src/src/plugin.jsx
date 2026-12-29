@@ -12,7 +12,7 @@ import { OsintPage } from './ui/page.jsx'
 const PATH = '/osint'
 
 export default {
-  id: 'hermes-osint-map',
+  id: 'zmap',
   name: 'OSINT Map',
   register(ctx) {
     registerStrings(ctx)
@@ -55,7 +55,7 @@ export default {
         id: 'open',
         area: PALETTE_AREA,
         data: {
-          id: 'hermes-osint-map.open',
+          id: 'zmap.open',
           label: 'Open OSINT Map',
           keywords: ['osint', 'map', 'globe', 'earthquake', 'flights', 'satellites', 'intel', 'situational awareness'],
           run: () => host.navigate(PATH)
@@ -65,7 +65,7 @@ export default {
         id: 'brief',
         area: PALETTE_AREA,
         data: {
-          id: 'hermes-osint-map.brief',
+          id: 'zmap.brief',
           label: 'OSINT Map: Brief me on the world right now',
           keywords: ['osint', 'brief', 'situation', 'sitrep', 'world'],
           run: () => ask('brief')
